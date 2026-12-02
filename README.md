@@ -24,7 +24,7 @@ pnpm audit
 
 ## Deployment
 
-`wrangler.jsonc` deploys `dist/` as the Worker `elmario-dev` with no server code.
+`wrangler.jsonc` deploys `dist/` as the Worker `elmario-dev` with no server code, on the custom domain `elmario.dev` (Cloudflare creates its DNS record). The workers.dev URL is off.
 
 ```bash
 pnpm exec wrangler login   # once per machine
