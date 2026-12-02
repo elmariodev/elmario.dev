@@ -199,5 +199,16 @@ const websiteSchema = {
   </head>
   <body class="antialiased">
     <slot />
+    {import.meta.env.PROD && (
+      <>
+        {/* Cloudflare Web Analytics. The token is public by design. */}
+        <script
+          is:inline
+          type="module"
+          src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon='{"token": "88584ffd384c4dd1bcf902ac8da3c191"}'
+        />
+      </>
+    )}
   </body>
 </html>

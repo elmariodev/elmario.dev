@@ -29,6 +29,8 @@ Montserrat, Archivo Black, and JetBrains Mono come from the Astro fonts API (`fo
 
 ### Static files
 
+Cloudflare Web Analytics loads from a script tag at the end of `BaseLayout.astro`, only in production builds.
+
 `public/` holds icons, `manifest.json`, `robots.txt`, `sitemap.xml`, `og-image.png` (1200x630 share image), and `_headers` (security headers and CSP, applied by Cloudflare). Update the CSP in `_headers` when the page loads something from a new origin.
 
 ### Path aliases
