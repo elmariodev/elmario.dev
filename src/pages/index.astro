@@ -29,7 +29,11 @@ const images = await buildImageSets([
     <main id="main-content">
       <HeroSection />
       <ExperienceSection />
-      <ProjectsSection client:visible images={images} />
+      <!-- Load the island a bit early so a click right after jumping to #work works. -->
+      <ProjectsSection
+        client:visible={{ rootMargin: "600px" }}
+        images={images}
+      />
       <AboutSection />
       <TechStackSection />
       <ContactSection />

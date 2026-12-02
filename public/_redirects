@@ -1,0 +1,3 @@
+# Share image URLs the Next.js site used; cached social cards still point here.
+/opengraph-image /og-image.png 301
+/twitter-image /og-image.png 301

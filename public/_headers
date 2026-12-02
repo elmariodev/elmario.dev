@@ -1,5 +1,6 @@
 # Cloudflare Workers static assets headers. Same policy the Next.js config sent.
 /*
+  Strict-Transport-Security: max-age=63072000
   Referrer-Policy: strict-origin-when-cross-origin
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY

@@ -24,34 +24,63 @@ import { cn } from "@/lib/utils";
 
 <script>
   const root = document.documentElement;
+  const systemDark = matchMedia("(prefers-color-scheme: dark)");
+  const buttons = document.querySelectorAll<HTMLElement>("[data-theme-toggle]");
 
-  function syncLabel(button: HTMLElement) {
-    const next = root.classList.contains("dark") ? "light" : "dark";
-    button.setAttribute("aria-label", `Switch to ${next} theme`);
+  function storedTheme() {
+    try {
+      return localStorage.getItem("theme");
+    } catch {
+      return null;
+    }
   }
 
-  for (const button of document.querySelectorAll<HTMLElement>(
-    "[data-theme-toggle]",
-  )) {
-    syncLabel(button);
+  // Same rule as the pre-paint script in BaseLayout.astro.
+  function isDark(theme: string | null) {
+    return theme === "light"
+      ? false
+      : theme === "system"
+        ? systemDark.matches
+        : true;
+  }
+
+  function apply(dark: boolean) {
+    // Switch without animating every color transition on the page.
+    const freeze = document.createElement("style");
+    freeze.textContent = "*,*::before,*::after{transition:none!important}";
+    document.head.append(freeze);
+
+    root.classList.toggle("dark", dark);
+    root.style.colorScheme = dark ? "dark" : "light";
+    for (const button of buttons) {
+      button.setAttribute(
+        "aria-label",
+        `Switch to ${dark ? "light" : "dark"} theme`,
+      );
+    }
+
+    // Force a style flush before re-enabling transitions.
+    void window.getComputedStyle(document.body).opacity;
+    requestAnimationFrame(() => freeze.remove());
+  }
+
+  apply(root.classList.contains("dark"));
+
+  for (const button of buttons) {
     button.addEventListener("click", () => {
       const dark = !root.classList.contains("dark");
-
-      // Switch without animating every color transition on the page.
-      const freeze = document.createElement("style");
-      freeze.textContent = "*,*::before,*::after{transition:none!important}";
-      document.head.append(freeze);
-
-      root.classList.toggle("dark", dark);
-      root.style.colorScheme = dark ? "dark" : "light";
       try {
         localStorage.setItem("theme", dark ? "dark" : "light");
       } catch {}
-      syncLabel(button);
-
-      // Force a style flush before re-enabling transitions.
-      void window.getComputedStyle(document.body).opacity;
-      requestAnimationFrame(() => freeze.remove());
+      apply(dark);
     });
   }
+
+  // Follow the OS while the stored choice is "system", and other open tabs.
+  systemDark.addEventListener("change", () => {
+    if (storedTheme() === "system") apply(systemDark.matches);
+  });
+  window.addEventListener("storage", (event) => {
+    if (event.key === "theme") apply(isDark(event.newValue));
+  });
 </script>
