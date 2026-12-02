@@ -1,0 +1,39 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Header from "@/components/sections/Header.astro";
+import HeroSection from "@/components/sections/HeroSection.astro";
+import ExperienceSection from "@/components/sections/ExperienceSection.astro";
+import AboutSection from "@/components/sections/AboutSection.astro";
+import TechStackSection from "@/components/sections/TechStackSection.astro";
+import ContactSection from "@/components/sections/ContactSection.astro";
+import Footer from "@/components/sections/Footer.astro";
+import {
+  ProjectsSection,
+  featuredProjects,
+  pulseImage,
+} from "@/components/sections/projects-section";
+import { buildImageSets } from "@/lib/remote-images";
+
+const images = await buildImageSets([
+  ...featuredProjects.flatMap((project) => [
+    ...project.demo.screenshots.map((screenshot) => screenshot.src),
+    project.demo.videoPoster,
+  ]),
+  pulseImage.src,
+]);
+---
+
+<BaseLayout>
+  <div class="min-h-screen bg-background">
+    <Header />
+    <main id="main-content">
+      <HeroSection />
+      <ExperienceSection />
+      <ProjectsSection client:visible images={images} />
+      <AboutSection />
+      <TechStackSection />
+      <ContactSection />
+    </main>
+    <Footer />
+  </div>
+</BaseLayout>

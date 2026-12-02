@@ -1,0 +1,178 @@
+---
+import { Font } from "astro:assets";
+import { socialLinks } from "@/lib/social-links";
+import "@/styles/globals.css";
+
+const title = "Mario Montano | Full Stack Engineer | AI Agents and Automation";
+const shareTitle = "Mario Montano | AI Agents and Automation";
+const description =
+  "Full-stack engineer building AI agents, automation, and the web apps around them. In charge of Ventura AI at Ventura Travel; previously built healthcare software at Omniwound.";
+const siteName = "Mario Montano Portfolio";
+const siteUrl = "https://elmario.dev";
+const ogImage = new URL("/og-image.png", siteUrl).href;
+const ogImageAlt = "Mario Montano, full-stack engineer";
+
+const keywords = [
+  "Mario Montano",
+  "Full Stack Engineer",
+  "TypeScript",
+  "React",
+  "Next.js",
+  "Node.js",
+  "AI Agents",
+  "Automation",
+  "Trigger.dev",
+  "GraphQL",
+  "Hasura",
+  "PostgreSQL",
+  "Healthcare Software",
+];
+
+const personSchema = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Mario Montano",
+  jobTitle: "Full Stack Developer, Ventura AI",
+  description,
+  url: siteUrl,
+  sameAs: socialLinks.map((link) => link.href),
+  knowsAbout: [
+    "Full Stack Development",
+    "TypeScript",
+    "React",
+    "Next.js",
+    "Node.js",
+    "PostgreSQL",
+    "GraphQL",
+    "Hasura",
+    "Hono",
+    "Trigger.dev",
+    "ClickUp API",
+    "Google Cloud",
+    "Docker",
+    "GitLab CI/CD",
+    "Web Application Development",
+    "Healthcare Software Development",
+    "EMR/EHR Systems",
+    "HIPAA Compliance",
+    "Swift",
+    "iOS Development",
+    "API Development",
+    "Operational Automation",
+    "AI Agents",
+    "Model Context Protocol",
+  ],
+  worksFor: {
+    "@type": "Organization",
+    name: "Ventura Travel",
+  },
+  hasOccupation: {
+    "@type": "Occupation",
+    name: "Full Stack Developer, Ventura AI",
+    skills:
+      "Full Stack Development, TypeScript, Node.js, GraphQL, PostgreSQL, Docker, CI/CD, Automation, AI Agents",
+  },
+};
+
+const websiteSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: siteName,
+  description:
+    "Experience and selected systems by Mario Montano, a full-stack engineer working across operational automation and healthcare products.",
+  url: siteUrl,
+  author: {
+    "@type": "Person",
+    name: "Mario Montano",
+  },
+  inLanguage: "en-US",
+};
+---
+
+<!doctype html>
+<html lang="en" class="dark" style="color-scheme: dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="application-name" content={siteName} />
+    <meta name="author" content="Mario Montano" />
+    <meta name="creator" content="Mario Montano" />
+    <meta name="keywords" content={keywords.join(",")} />
+    <meta
+      name="robots"
+      content="index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1"
+    />
+    <meta name="theme-color" content="#17131f" />
+    <link rel="canonical" href={`${siteUrl}/`} />
+    <link rel="author" href={siteUrl} />
+
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/icon.png" type="image/png" sizes="96x96" />
+    <link rel="apple-touch-icon" href="/apple-icon.png" />
+    <link rel="manifest" href="/manifest.json" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:url" content={siteUrl} />
+    <meta property="og:site_name" content={siteName} />
+    <meta property="og:title" content={shareTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogImageAlt} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:creator" content="@elmariodev" />
+    <meta name="twitter:title" content={shareTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
+
+    <link rel="preconnect" href="https://assets.elmario.dev" />
+    <link rel="dns-prefetch" href="https://assets.elmario.dev" />
+
+    <Font cssVariable="--font-montserrat" preload />
+    <Font cssVariable="--font-archivo-black" preload />
+    <Font cssVariable="--font-jetbrains-mono" />
+
+    <!--
+      Runs before first paint so the page never flashes the wrong theme.
+      Dark is the default; a stored "light", "dark" or "system" wins
+      (same "theme" key next-themes used).
+    -->
+    <script is:inline>
+      (() => {
+        let theme = null;
+        try {
+          theme = localStorage.getItem("theme");
+        } catch {}
+        const dark =
+          theme === "light"
+            ? false
+            : theme === "system"
+              ? matchMedia("(prefers-color-scheme: dark)").matches
+              : true;
+        const root = document.documentElement;
+        root.classList.toggle("dark", dark);
+        root.style.colorScheme = dark ? "dark" : "light";
+      })();
+    </script>
+
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify(personSchema)}
+    />
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify(websiteSchema)}
+    />
+  </head>
+  <body class="antialiased">
+    <slot />
+  </body>
+</html>

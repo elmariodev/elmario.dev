@@ -1,0 +1,6 @@
+User-Agent: *
+Allow: /
+Disallow: /api/
+Disallow: /private/
+
+Sitemap: https://elmario.dev/sitemap.xml

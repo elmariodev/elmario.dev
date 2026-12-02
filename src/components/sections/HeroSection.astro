@@ -1,0 +1,52 @@
+---
+import { ArrowDownRightIcon, MailIcon } from "lucide-react";
+import { AgentOrchestration } from "@/components/hero/agent-orchestration";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+---
+
+<section id="top" class="border-b">
+  <div class="site-container grid min-h-[calc(100svh-4.5rem)] grid-cols-1 items-center gap-14 py-16 lg:grid-cols-[0.88fr_1.12fr] lg:gap-12 lg:py-20">
+    <div class="max-w-3xl">
+      <p class="mb-6 text-lg font-semibold text-primary">
+        Mario Montano, full-stack engineer
+      </p>
+
+      <h1 class="text-[clamp(2.75rem,5vw,4.25rem)] leading-[1] tracking-[-0.02em]">
+        I build AI agents, automation, and the apps around them.
+      </h1>
+
+      <p class="mt-8 max-w-2xl text-lg leading-7 text-muted-foreground sm:text-xl sm:leading-8">
+        I'm in charge of Ventura AI, an internal platform that gives 100+
+        employees at Ventura Travel their own AI agent.
+      </p>
+
+      <p class="mt-5 max-w-xl text-base leading-7 text-muted-foreground">
+        Before that, I spent more than six years at Omniwound, a healthcare
+        startup, where I helped build its EMR from scratch.
+      </p>
+
+      <div class="mt-10 flex flex-col gap-3 sm:flex-row">
+        <a
+          href="#experience"
+          class={cn(buttonVariants({ size: "lg" }), "h-12 px-6 text-base")}
+        >
+          See my experience
+          <ArrowDownRightIcon className="size-5" />
+        </a>
+        <a
+          href="mailto:hola@elmario.dev"
+          class={cn(
+            buttonVariants({ variant: "outline", size: "lg" }),
+            "h-12 border-border bg-transparent px-6 text-base",
+          )}
+        >
+          <MailIcon className="size-5" />
+          Email Mario
+        </a>
+      </div>
+    </div>
+
+    <AgentOrchestration client:visible />
+  </div>
+</section>

@@ -1,77 +1,47 @@
 # AGENTS.md
 
-This file provides guidance to Codex (Codex.ai/code) when working with code in this repository.
+This file provides guidance to coding agents working in this repository.
 
 ## Project Overview
 
-This is a portfolio website built with Next.js 16 (App Router), React 19, TypeScript, and Tailwind CSS v4. It's a single-page application with a section-based layout.
+Mario Montano's portfolio: a single static page built with Astro, React 19 islands, TypeScript, and Tailwind CSS v4, served by Cloudflare Workers static assets.
 
 ## Architecture
 
-### Component Structure
+- `src/pages/index.astro` - the page, in this order: Header, Hero, Experience, Projects, About, Stack (`#capabilities`), Contact, Footer. `src/pages/404.astro` is the not-found page.
+- `src/layouts/BaseLayout.astro` - `<head>` metadata, JSON-LD, fonts, and the theme script.
+- `src/components/sections/*.astro` - static sections. They render to HTML at build time and ship no JavaScript.
+- React islands (hydrated with `client:visible`): `hero/agent-orchestration.tsx`, `experience/automation-relay.tsx`, `sections/projects-section.tsx` (with `ui/lightbox.tsx`), and `contact/copy-email-button.tsx`. Keep a component static unless it needs state or effects in the browser.
+- `src/components/ui/` - shadcn/ui source components. In `.astro` files use `cn(buttonVariants(...), "...")` on a plain `<a>` instead of `<Button asChild>`.
+- `src/lib/` - `cn()`, social links, the reduced-motion hook, and `buildImageSets()`.
 
-The application follows a clear component hierarchy:
+### Theme
 
-- `components/ui/` - shadcn/ui components (Button, Card, DropdownMenu, etc.)
-- `components/sections/` - Page sections (Header, Hero, About, TechStack, Highlights, Projects, Contact, Footer)
-- `components/theme/` - Theme management (ThemeProvider, ThemeToggle)
-- `lib/` - Utility functions (mainly `cn()` for class merging)
+Dark is the default. An inline script in `BaseLayout.astro` sets the `dark` class on `<html>` before first paint from `localStorage.theme` (`"light"`, `"dark"` or `"system"`). `src/components/theme/ThemeToggle.astro` flips it. Style both themes with the CSS variables in `src/styles/globals.css` and the `dark:` variant; do not add another theme library.
 
-### Page Structure
+### Images
 
-The homepage ([app/page.tsx](app/page.tsx)) is composed of section components in this order:
-1. Header (sticky navigation with theme toggle)
-2. HeroSection
-3. AboutSection
-4. TechStackSection
-5. HighlightsSection
-6. ProjectsSection
-7. ContactSection
-8. Footer
+Project screenshots live in R2 behind `https://assets.elmario.dev`. `buildImageSets()` (`src/lib/remote-images.ts`) downloads them during the build and writes resized WebP copies to `dist/_astro`; `RemoteImage` renders them with `srcset`. A new remote image must be added to the list in `index.astro`. Videos still stream from `assets.elmario.dev`.
 
-### Theme System
+### Fonts
 
-**IMPORTANT**: This project uses `next-themes` for theme management. DO NOT implement custom dark mode solutions with localStorage or manual DOM manipulation.
+Montserrat, Archivo Black, and JetBrains Mono come from the Astro fonts API (`fonts` in `astro.config.mjs`, Google provider). The build downloads and self-hosts them; `<Font>` in the layout adds the `@font-face` rules and preloads.
 
-- ThemeProvider wraps the app in [app/layout.tsx](app/layout.tsx)
-- ThemeToggle component ([components/theme/theme-toggle.tsx](components/theme/theme-toggle.tsx)) provides Light/Dark/System theme options
-- Always use the existing `next-themes` implementation when working with themes
+### Static files
 
-### shadcn/ui Configuration
+`public/` holds icons, `manifest.json`, `robots.txt`, `sitemap.xml`, `og-image.png` (1200x630 share image), and `_headers` (security headers and CSP, applied by Cloudflare). Update the CSP in `_headers` when the page loads something from a new origin.
 
-- Style: **New York** (not Default)
-- Base color: **neutral**
-- CSS variables: enabled
-- Icon library: **lucide-react**
-- Components are configured in [components.json](components.json)
+### Path aliases
 
-When adding new shadcn/ui components, they should follow the existing New York style configuration.
+`@/*` maps to `src/*`. Use it instead of relative imports.
 
-### Path Aliases
+## Commands
 
-The project uses `@/` as an alias for the root directory:
-- `@/components` → `components/`
-- `@/lib` → `lib/`
-- `@/app` → `app/`
-
-Always use these aliases for imports instead of relative paths.
-
-### Styling
-
-- Tailwind CSS v4 with CSS variables for theming
-- Use the `cn()` utility from `@/lib/utils` to merge Tailwind classes
-- Design system uses CSS variables defined in [app/globals.css](app/globals.css) (e.g., `bg-background`, `text-foreground`, `border-border`)
-
-## Development Workflow
-
-### Running the Development Server
-
-The dev server runs on http://localhost:3000 and supports hot reload for instant updates.
-
-### Building for Production
-
-Build command creates an optimized production bundle.
-
-### Linting
-
-ESLint is configured with Next.js recommended settings.
+```bash
+pnpm dev            # http://localhost:4321
+pnpm check          # astro check (types for .astro and .tsx)
+pnpm build          # static site in dist/
+pnpm preview        # build, then serve dist/ with wrangler dev like production
+pnpm run deploy     # build and deploy to Cloudflare
+pnpm format
+```

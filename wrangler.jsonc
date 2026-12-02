@@ -1,0 +1,13 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "elmario-dev",
+  "compatibility_date": "2026-12-01",
+  // Static site: no Worker script, Cloudflare serves the files in dist/.
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page",
+  },
+  "observability": {
+    "enabled": true,
+  },
+}

@@ -1,0 +1,29 @@
+---
+import { socialLinks } from "@/lib/social-links";
+
+// The year is fixed at build time, like the Next.js static export was.
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="border-t py-8">
+  <div class="site-container flex flex-col gap-4 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+    <p>(c) {currentYear} Mario Montano</p>
+
+    <ul class="-mx-2 flex flex-wrap items-center">
+      {socialLinks.map(({ href, label, icon: Icon }) => (
+        <li>
+          <a
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={label}
+            title={label}
+            class="focus-ring inline-flex size-11 items-center justify-center rounded-md transition-colors hover:text-foreground"
+          >
+            <Icon className="size-[1.125rem]" />
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</footer>

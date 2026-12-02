@@ -1,0 +1,59 @@
+---
+import ThemeToggle from "@/components/theme/ThemeToggle.astro";
+import { cn } from "@/lib/utils";
+
+// On phones only Work and Contact stay: the hero CTA already leads to
+// Experience, and Contact is the goal of the page.
+const navigation = [
+  { href: "#experience", label: "Experience", mobile: false },
+  { href: "#work", label: "Work", mobile: true },
+  { href: "#about", label: "About", mobile: false },
+  { href: "#contact", label: "Contact", mobile: true },
+];
+---
+
+<header class="sticky top-0 z-40 border-b bg-background/95">
+  <a
+    href="#main-content"
+    class="focus-ring fixed left-1/2 top-3 z-50 h-px w-px -translate-x-1/2 overflow-hidden whitespace-nowrap rounded-md bg-primary px-4 py-2 font-semibold text-primary-foreground opacity-0 [clip-path:inset(50%)] focus-visible:h-auto focus-visible:w-auto focus-visible:overflow-visible focus-visible:whitespace-normal focus-visible:opacity-100 focus-visible:[clip-path:none]"
+  >
+    Skip to content
+  </a>
+
+  <div class="site-container flex h-18 items-center justify-between">
+    <a
+      href="#top"
+      class="focus-ring inline-flex h-11 items-center gap-2.5 rounded-md text-lg"
+      aria-label="Mario Montano, back to top"
+    >
+      <img
+        src="/icon.svg"
+        alt=""
+        width="32"
+        height="32"
+        class="size-8"
+        aria-hidden="true"
+      />
+      <span class="flex items-baseline" aria-hidden="true">
+        <span class="font-mono font-bold text-muted-foreground">el</span>
+        <span class="font-black">mario</span>
+        <span class="font-mono font-bold text-primary">dev</span>
+      </span>
+    </a>
+
+    <nav class="flex items-center gap-1" aria-label="Primary navigation">
+      {navigation.map((item) => (
+        <a
+          href={item.href}
+          class={cn(
+            "focus-ring inline-flex h-11 items-center rounded-md px-2.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground sm:px-3",
+            !item.mobile && "max-sm:hidden",
+          )}
+        >
+          {item.label}
+        </a>
+      ))}
+      <ThemeToggle />
+    </nav>
+  </div>
+</header>
